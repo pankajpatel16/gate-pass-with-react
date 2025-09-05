@@ -1,5 +1,5 @@
 import { Route, Routes } from "react-router";
-import GatePass from "./Components/gatePass";
+import GatePass from "./Components/GatePass";
 import Hod from "./Components/Hod";
 import Login from "./Components/Login";
 import Signup from "./Components/Signup";

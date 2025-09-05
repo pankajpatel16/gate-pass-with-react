@@ -28,7 +28,7 @@ const Login = () => {
       localStorage.setItem("currentStudent", JSON.stringify(found));
       navigate("/main");
     } else {
-      alert("❌ Invalid credentials. Please check or create an account.");
+      alert("Invalid credentials. Please check or create an account.");
     }
   };
 
@@ -42,13 +42,13 @@ const Login = () => {
     >
       <div className="bg-white/10 backdrop-blur-lg p-10 rounded-3xl shadow-2xl w-full max-w-md space-y-6 border border-white/20">
         <div className="text-center">
-          <h2 className="text-4xl font-bold glow-text">🔐 Login</h2>
+          <h2 className="text-4xl font-bold glow-text">Login</h2>
           <p className="text-blue-200 mt-1">Gate Pass Management</p>
         </div>
         <form onSubmit={handleSubmit} className="space-y-4">
           <input
             type="text"
-            placeholder="👤 Email or Enrollment"
+            placeholder="Email or Enrollment"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             required
@@ -56,7 +56,7 @@ const Login = () => {
           />
           <input
             type="password"
-            placeholder="🔒 Password"
+            placeholder="Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required

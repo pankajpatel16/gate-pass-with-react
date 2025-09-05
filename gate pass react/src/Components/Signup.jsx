@@ -19,11 +19,11 @@ const Signup = () => {
     );
 
     if (exists) {
-      alert("⚠️ Student already registered.");
+      alert("Student already registered.");
     } else {
       students.push(student);
       localStorage.setItem("students", JSON.stringify(students));
-      alert("✅ Registered successfully! Now login.");
+      alert("Registered successfully! Now login.");
       navigate("/");
     }
   };
@@ -32,7 +32,7 @@ const Signup = () => {
     <div className="text-white flex items-center justify-center min-h-screen p-6"
       style={{ background: "radial-gradient(circle at top left, #0f0c29, #302b63, #24243e)" }}>
       <div className="bg-white/10 backdrop-blur-lg p-10 rounded-3xl shadow-2xl w-full max-w-md space-y-6 border border-white/20">
-        <h2 className="text-3xl font-bold text-center glow-text">📝 Create Account</h2>
+        <h2 className="text-3xl font-bold text-center glow-text">Create Account</h2>
         <form onSubmit={handleSubmit} className="space-y-4">
           <input
             type="text"

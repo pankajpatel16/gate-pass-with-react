@@ -22,7 +22,7 @@ const Hod = () => {
     formData.append("Purpose", student["purpose"] || student["Purpose"]);
     formData.append("Date", student["date"] || student["Date"]);
     formData.append("Time", student["time"] || student["Time"]);
-    formData.append("Status", status === "✅ Approved" ? "APPROVED" : "REJECTED");
+    formData.append("Status", status === "Approved" ? "APPROVED" : "REJECTED");
 
     try {
       await fetch("https://formsubmit.co/ajax/pankajpatel221175@acropolis.in", {
@@ -30,17 +30,17 @@ const Hod = () => {
         headers: { Accept: "application/json" },
         body: formData,
       });
-      alert(`✅ Status updated to: ${status}`);
-      window.location.reload(); // refresh to see changes
+      alert(`Status updated to: ${status}`);
+      window.location.reload();
     } catch (error) {
-      alert("❌ Failed to send email.");
+      alert("Failed to send email.");
       console.error(error);
     }
   };
 
   return (
     <div className="min-h-screen text-white p-10 space-y-12 bg-gradient-to-br from-[#0f0c29] via-[#302b63] to-[#24243e]">
-      <h1 className="text-4xl font-bold text-center">📋 Student Requests</h1>
+      <h1 className="text-4xl font-bold text-center">Student Requests</h1>
       <div className="overflow-x-auto rounded-xl">
         <table className="w-full text-sm border-collapse">
           <thead className="bg-blue-800 text-blue-100">
@@ -74,17 +74,17 @@ const Hod = () => {
                   <td className="p-2">{entry["date"] || entry["Date"]}</td>
                   <td className="p-2">{entry["time"] || entry["Time"]}</td>
                   <td className="p-2 font-semibold">
-                    {entry["Status"] || "⏳ Pending"}
+                    {entry["Status"] || "Pending"}
                   </td>
                   <td className="p-2 space-x-2">
                     <button
-                      onClick={() => updateStatus(index, "✅ Approved")}
+                      onClick={() => updateStatus(index, "Approved")}
                       className="px-3 py-1 rounded bg-green-500 hover:bg-green-600 text-white"
                     >
                       Accept
                     </button>
                     <button
-                      onClick={() => updateStatus(index, "❌ Rejected")}
+                      onClick={() => updateStatus(index, "Rejected")}
                       className="px-3 py-1 rounded bg-red-500 hover:bg-red-600 text-white"
                     >
                       Reject
