@@ -1,18 +1,27 @@
 import React, { useEffect, useState } from "react";
+import { RefreshCw } from "lucide-react";
 
 const Hod = () => {
   const [passes, setPasses] = useState([]);
 
-  useEffect(() => {
+  // Function to load passes from localStorage
+  const loadPasses = () => {
     const storedPasses = JSON.parse(localStorage.getItem("gatePasses") || "[]");
     setPasses(storedPasses);
+  };
+
+  useEffect(() => {
+    loadPasses();
   }, []);
 
   const updateStatus = async (index, status) => {
     const updatedPasses = [...passes];
     updatedPasses[index]["Status"] = status;
-    localStorage.setItem("gatePasses", JSON.stringify(updatedPasses));
-    setPasses(updatedPasses);
+
+    // Remove the processed request from list
+    const remainingPasses = updatedPasses.filter((_, i) => i !== index);
+    localStorage.setItem("gatePasses", JSON.stringify(remainingPasses));
+    setPasses(remainingPasses);
 
     // Prepare form data for FormSubmit
     const student = updatedPasses[index];
@@ -30,8 +39,7 @@ const Hod = () => {
         headers: { Accept: "application/json" },
         body: formData,
       });
-      alert(`Status updated to: ${status}`);
-      window.location.reload();
+      alert(`Request ${status}`);
     } catch (error) {
       alert("Failed to send email.");
       console.error(error);
@@ -41,6 +49,17 @@ const Hod = () => {
   return (
     <div className="min-h-screen text-white p-10 space-y-12 bg-gradient-to-br from-[#0f0c29] via-[#302b63] to-[#24243e]">
       <h1 className="text-4xl font-bold text-center">Student Requests</h1>
+
+      {/* Refresh Button */}
+      <div className="text-center">
+        <button
+          onClick={loadPasses}
+          className=" bg-gradient-to-r from-cyan-400 to-blue-500 text-white px-6 py-3 rounded-xl font-semibold shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-cyan-500/50"
+        >
+       <RefreshCw className="w-5 h-5 animate-spin-slow" />
+        </button>
+      </div>
+
       <div className="overflow-x-auto rounded-xl">
         <table className="w-full text-sm border-collapse">
           <thead className="bg-blue-800 text-blue-100">
@@ -73,7 +92,15 @@ const Hod = () => {
                   <td className="p-2">{entry["purpose"] || entry["Purpose"]}</td>
                   <td className="p-2">{entry["date"] || entry["Date"]}</td>
                   <td className="p-2">{entry["time"] || entry["Time"]}</td>
-                  <td className="p-2 font-semibold">
+                  <td
+                    className={`p-2 font-semibold ${
+                      entry["Status"] === "Approved"
+                        ? "text-green-400"
+                        : entry["Status"] === "Rejected"
+                        ? "text-red-400"
+                        : "text-yellow-300"
+                    }`}
+                  >
                     {entry["Status"] || "Pending"}
                   </td>
                   <td className="p-2 space-x-2">
@@ -99,6 +126,5 @@ const Hod = () => {
     </div>
   );
 };
-
 
 export default Hod;

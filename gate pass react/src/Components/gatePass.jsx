@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 
-const GatePass = () => {
+const GatePass = () => { 
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
     studentName: "",
@@ -13,6 +13,10 @@ const GatePass = () => {
     date: "",
     time: "",
   });
+
+  // 🔹 new states for error/success messages
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
 
   useEffect(() => {
     const now = new Date();
@@ -31,11 +35,27 @@ const GatePass = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Save to localStorage
+    const today = new Date().toISOString().split("T")[0];
     const allPasses = JSON.parse(localStorage.getItem("gatePasses") || "[]");
+
+    // 🔹 check if this enrollmentNumber already submitted today
+    const alreadySubmitted = allPasses.some(
+      (p) => p.enrollmentNumber === formData.enrollmentNumber && p.date === today
+    );
+
+    if (alreadySubmitted) {
+      setError("You cannot submit more than one gate pass request per day.");
+      setSuccess("");
+      return;
+    }
+
+    // save to localStorage
     allPasses.push(formData);
     localStorage.setItem("gatePasses", JSON.stringify(allPasses));
     localStorage.setItem("selectedStudent", JSON.stringify(formData));
+
+    setError("");
+    setSuccess("Form submitted successfully!");
 
     // Send email via FormSubmit
     const data = new FormData();
@@ -145,6 +165,10 @@ const GatePass = () => {
             </button>
           </div>
         </form>
+
+        {/* 🔹 messages */}
+        {error && <p className="text-white p-auto text-xl boarder-2 bg-red-400 mt-4">{error}</p>}
+        {success && <p className="text-white text-xl  boarder-2 bg-greem-400 mt-4">{success}</p>}
       </div>
     </div>
   );
