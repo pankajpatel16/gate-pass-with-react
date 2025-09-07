@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
+import Button from "./Button";
 
-const GatePass = () => { 
+const GatePass = () => {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
     studentName: "",
@@ -40,7 +41,8 @@ const GatePass = () => {
 
     // 🔹 check if this enrollmentNumber already submitted today
     const alreadySubmitted = allPasses.some(
-      (p) => p.enrollmentNumber === formData.enrollmentNumber && p.date === today
+      (p) =>
+        p.enrollmentNumber === formData.enrollmentNumber && p.date === today
     );
 
     if (alreadySubmitted) {
@@ -157,18 +159,21 @@ const GatePass = () => {
           />
 
           <div className="flex justify-center">
-            <button
-              type="submit"
-              className="w-full bg-gradient-to-r from-cyan-400 to-blue-500 text-white px-6 py-3 rounded-xl font-semibold shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-cyan-500/50"
-            >
-              Request Gate Pass
-            </button>
+            <Button prop="Request Gate Pass" />
           </div>
         </form>
 
         {/* 🔹 messages */}
-        {error && <p className="text-white p-auto text-xl boarder-2 bg-red-400 mt-4">{error}</p>}
-        {success && <p className="text-white text-xl  boarder-2 bg-greem-400 mt-4">{success}</p>}
+        {error && (
+          <p className="text-white p-auto text-xl boarder-2 bg-red-400 mt-4">
+            {error}
+          </p>
+        )}
+        {success && (
+          <p className="text-white text-xl  boarder-2 bg-greem-400 mt-4">
+            {success}
+          </p>
+        )}
       </div>
     </div>
   );

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { RefreshCw } from "lucide-react";
+import Button from "./Button";
 
 const Hod = () => {
   const [passes, setPasses] = useState([]);
@@ -26,8 +27,14 @@ const Hod = () => {
     // Prepare form data for FormSubmit
     const student = updatedPasses[index];
     const formData = new FormData();
-    formData.append("Student Name", student["studentName"] || student["Student Name"]);
-    formData.append("Student Email", student["studentEmail"] || student["Student Email"]);
+    formData.append(
+      "Student Name",
+      student["studentName"] || student["Student Name"]
+    );
+    formData.append(
+      "Student Email",
+      student["studentEmail"] || student["Student Email"]
+    );
     formData.append("Purpose", student["purpose"] || student["Purpose"]);
     formData.append("Date", student["date"] || student["Date"]);
     formData.append("Time", student["time"] || student["Time"]);
@@ -52,12 +59,7 @@ const Hod = () => {
 
       {/* Refresh Button */}
       <div className="text-center">
-        <button
-          onClick={loadPasses}
-          className=" bg-gradient-to-r from-cyan-400 to-blue-500 text-white px-6 py-3 rounded-xl font-semibold shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-cyan-500/50"
-        >
-       <RefreshCw className="w-5 h-5 animate-spin-slow" />
-        </button>
+        <Button icon={RefreshCw} />
       </div>
 
       <div className="overflow-x-auto rounded-xl">
@@ -85,11 +87,21 @@ const Hod = () => {
             ) : (
               passes.map((entry, index) => (
                 <tr key={index}>
-                  <td className="p-2">{entry["studentName"] || entry["Student Name"]}</td>
-                  <td className="p-2">{entry["enrollmentNumber"] || entry["Enrollment Number"]}</td>
-                  <td className="p-2">{entry["studentEmail"] || entry["Student Email"]}</td>
-                  <td className="p-2">{entry["mobileNumber"] || entry["Mobile Number"]}</td>
-                  <td className="p-2">{entry["purpose"] || entry["Purpose"]}</td>
+                  <td className="p-2">
+                    {entry["studentName"] || entry["Student Name"]}
+                  </td>
+                  <td className="p-2">
+                    {entry["enrollmentNumber"] || entry["Enrollment Number"]}
+                  </td>
+                  <td className="p-2">
+                    {entry["studentEmail"] || entry["Student Email"]}
+                  </td>
+                  <td className="p-2">
+                    {entry["mobileNumber"] || entry["Mobile Number"]}
+                  </td>
+                  <td className="p-2">
+                    {entry["purpose"] || entry["Purpose"]}
+                  </td>
                   <td className="p-2">{entry["date"] || entry["Date"]}</td>
                   <td className="p-2">{entry["time"] || entry["Time"]}</td>
                   <td

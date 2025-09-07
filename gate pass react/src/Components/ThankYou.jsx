@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, Navigate } from "react-router";
+import Button from "./Button";
 
 const ThankYou = () => {
   const [student, setStudent] = useState(null);
@@ -72,9 +73,7 @@ const ThankYou = () => {
           )}
         </div>
         <Link to="/">
-          <button className=" mt-4 w-full bg-gradient-to-r from-cyan-400 to-blue-500 text-white px-6 py-3 rounded-xl font-semibold shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-cyan-500/50">
-            go to login
-          </button>
+          <Button prop="go to login" />
         </Link>
       </div>
 

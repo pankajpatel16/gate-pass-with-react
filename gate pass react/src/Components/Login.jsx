@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router";
+import Button from "./Button";
 
 const Login = () => {
   const [username, setUsername] = useState("");
@@ -62,9 +63,7 @@ const Login = () => {
             required
             className="w-full p-3 rounded-xl bg-white/10 text-white border border-white/20 placeholder-white focus:outline-none"
           />
-          <button className="w-full bg-gradient-to-r from-cyan-400 to-blue-500 text-white px-6 py-3 rounded-xl font-semibold shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-cyan-500/50" type="submit">
-            Login
-          </button>
+          <Button prop="Login" />
         </form>
         <p className="text-center text-white text-sm mt-4">
           Don’t have an account?
